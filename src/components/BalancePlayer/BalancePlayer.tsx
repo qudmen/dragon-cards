@@ -1,4 +1,5 @@
 import { useGameStore } from '../gameStore'
+import formatMoney from '../../functions/formatMoney'
 import './BalancePlayer.css'
 
 function BalancePlayer() {
@@ -8,7 +9,7 @@ function BalancePlayer() {
     <section className="balance-card" aria-label="Current balance">
       <div className="balance-label">
         <span>Balance:</span>
-        <span className="balance-amount">{balance.toFixed(2)}</span>
+        <span className="balance-amount">{formatMoney(balance)}</span>
       </div>
     </section>
   )

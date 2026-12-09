@@ -1,17 +1,22 @@
-import { useState } from 'react'
-import { useGameStore } from '../gameStore'
+import { useState, type DragEvent } from 'react'
+import { useShallow } from 'zustand/react/shallow'
+import { isRoundLocked, useGameStore } from '../gameStore'
 import { motion } from 'motion/react'
 import './BottomCards.css'
 
 function BottomCards() {
-  const cards = useGameStore((state) => state.bottomCards)
-  const selectedCardId = useGameStore((state) => state.selectedBottomCardId)
-  const phase = useGameStore((state) => state.phase)
-  const revealProgress = useGameStore((state) => state.revealProgress)
-  const result = useGameStore((state) => state.result)
-  const handleBottomCardClick = useGameStore((state) => state.handleBottomCardClick)
-  const reorderBottomCards = useGameStore((state) => state.reorderBottomCards)
-  const canMoveCards = phase !== 'arrange' && phase !== 'reveal'
+  const { cards, selectedCardId, phase, revealProgress, result, handleBottomCardClick, reorderBottomCards } = useGameStore(
+    useShallow((state) => ({
+      cards: state.bottomCards,
+      selectedCardId: state.selectedBottomCardId,
+      phase: state.phase,
+      revealProgress: state.revealProgress,
+      result: state.result,
+      handleBottomCardClick: state.handleBottomCardClick,
+      reorderBottomCards: state.reorderBottomCards,
+    })),
+  )
+  const canMoveCards = !isRoundLocked(phase)
   const [draggedCardId, setDraggedCardId] = useState<string | null>(null)
   const [dropTargetId, setDropTargetId] = useState<string | null>(null)
 
@@ -32,6 +37,34 @@ function BottomCards() {
           : undefined
         const isCancelled = result?.hasLost === true && match !== undefined && match.outcome !== null
 
+        const handleDragStart = (event: DragEvent<HTMLButtonElement>) => {
+          event.dataTransfer.effectAllowed = 'move'
+          event.dataTransfer.setData('text/plain', card.id)
+          setDraggedCardId(card.id)
+        }
+
+        const handleCardClick = () => handleBottomCardClick(card.id)
+        const handleDragEnter = () => setDropTargetId(card.id)
+        const handleDragOver = (event: DragEvent<HTMLButtonElement>) => {
+          event.preventDefault()
+          event.dataTransfer.dropEffect = 'move'
+        }
+        const handleDrop = (event: DragEvent<HTMLButtonElement>) => {
+          event.preventDefault()
+          const sourceCardId = event.dataTransfer.getData('text/plain')
+          if (sourceCardId) {
+            reorderBottomCards(sourceCardId, card.id)
+          }
+          setDraggedCardId(null)
+          setDropTargetId(null)
+        }
+        const handleDragEnd = () => {
+          setDraggedCardId(null)
+          setDropTargetId(null)
+        }
+        const handleMoveLeft = () => moveCard(index, -1)
+        const handleMoveRight = () => moveCard(index, 1)
+
         return (
         <motion.div
           layout
@@ -44,41 +77,14 @@ function BottomCards() {
             type="button"
             draggable={canMoveCards}
             disabled={!canMoveCards}
-            aria-label={`${canMoveCards ? `Select ${card.name} to swap. Use left and right arrow keys to move.` : `${card.name} dragon card`}`}
+            aria-label={`${canMoveCards ? `Select ${card.name} to swap.` : `${card.name} dragon card`}`}
             aria-pressed={selectedCardId === card.id}
-            onClick={() => handleBottomCardClick(card.id)}
-            onKeyDown={(event) => {
-              if (event.key === 'ArrowLeft' && index > 0) {
-                event.preventDefault()
-                moveCard(index, -1)
-              } else if (event.key === 'ArrowRight' && index < cards.length - 1) {
-                event.preventDefault()
-                moveCard(index, 1)
-              }
-            }}
-            onDragStartCapture={(event) => {
-              event.dataTransfer.effectAllowed = 'move'
-              event.dataTransfer.setData('text/plain', card.id)
-              setDraggedCardId(card.id)
-            }}
-            onDragEnter={() => setDropTargetId(card.id)}
-            onDragOver={(event) => {
-              event.preventDefault()
-              event.dataTransfer.dropEffect = 'move'
-            }}
-            onDrop={(event) => {
-              event.preventDefault()
-              const sourceCardId = event.dataTransfer.getData('text/plain')
-              if (sourceCardId) {
-                reorderBottomCards(sourceCardId, card.id)
-              }
-              setDraggedCardId(null)
-              setDropTargetId(null)
-            }}
-            onDragEnd={() => {
-              setDraggedCardId(null)
-              setDropTargetId(null)
-            }}
+            onClick={handleCardClick}
+            onDragStartCapture={handleDragStart}
+            onDragEnter={handleDragEnter}
+            onDragOver={handleDragOver}
+            onDrop={handleDrop}
+            onDragEnd={handleDragEnd}
           >
             <span className="dragon-card-number">{card.number}</span>
             <img className="dragon-card-image" src={card.image} alt="" />
@@ -89,7 +95,7 @@ function BottomCards() {
               type="button"
               aria-label={`Move ${card.name} left`}
               disabled={!canMoveCards || index === 0}
-              onClick={() => moveCard(index, -1)}
+              onClick={handleMoveLeft}
             >
               ←
             </button>
@@ -97,7 +103,7 @@ function BottomCards() {
               type="button"
               aria-label={`Move ${card.name} right`}
               disabled={!canMoveCards || index === cards.length - 1}
-              onClick={() => moveCard(index, 1)}
+              onClick={handleMoveRight}
             >
               →
             </button>

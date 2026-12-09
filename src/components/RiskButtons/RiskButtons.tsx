@@ -1,4 +1,4 @@
-import { useGameStore } from '../gameStore'
+import { isRoundLocked, useGameStore } from '../gameStore'
 import type { RiskLevel } from '../outcomes'
 import './RiskButton.css'
 
@@ -8,7 +8,7 @@ function RiskButtons() {
   const selectedRisk = useGameStore((state) => state.risk)
   const phase = useGameStore((state) => state.phase)
   const setRisk = useGameStore((state) => state.setRisk)
-  const isLocked = phase === 'arrange' || phase === 'reveal'
+  const isLocked = isRoundLocked(phase)
 
   return (
     <section className="risk-section">

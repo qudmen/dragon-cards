@@ -3,15 +3,13 @@ import './ResultOdds.css'
 
 function ResultOdds() {
   const outcomes = useGameStore((state) => state.bottomOutcomes)
-  const phase = useGameStore((state) => state.phase)
   const revealProgress = useGameStore((state) => state.revealProgress)
   const result = useGameStore((state) => state.result)
 
   return (
     <div className="card-row outcome-card-row" aria-label="Possible outcomes">
       {outcomes.map((multiplier, index) => {
-        const isMatchRevealed =
-          phase === 'result' || (phase === 'reveal' && index < revealProgress)
+        const isMatchRevealed = index < revealProgress
         const match = isMatchRevealed
           ? result?.matches.find((item) => item.position === index)
           : undefined

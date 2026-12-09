@@ -2,8 +2,11 @@ import { create } from 'zustand'
 import { outcomesByRisk, riskLevels, type OutcomeValue, type RiskLevel } from './outcomes'
 import dragonCards from './dragonCardData'
 import { playBetSound, playCardFlipSound, playRoundStartSound } from './soundEffects'
+import formatMoney from '../functions/formatMoney'
 
 export type RoundPhase = 'idle' | 'arrange' | 'reveal' | 'result'
+
+export const LOCKED_PHASES: readonly RoundPhase[] = ['arrange', 'reveal']
 
 export interface RoundResult {
   matches: RoundMatch[]
@@ -29,8 +32,8 @@ function roundMoney(amount: number) {
   return Math.round((amount + Number.EPSILON) * 100) / 100
 }
 
-function isRoundLocked(phase: RoundPhase) {
-  return phase === 'arrange' || phase === 'reveal'
+export function isRoundLocked(phase: RoundPhase) {
+  return LOCKED_PHASES.includes(phase)
 }
 
 function swapCards(cards: typeof dragonCards, firstCardId: string, secondCardId: string) {
@@ -126,7 +129,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       !Number.isFinite(bet) ||
       bet < minBet ||
       bet > maxBet ||
-      Number(bet.toFixed(2)) !== bet
+      Number(formatMoney(bet)) !== bet
     ) {
       return 'invalid-bet'
     }

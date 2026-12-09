@@ -1,15 +1,20 @@
 import { useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 import BetAmount from '../BetAmount/BetAmount'
 import RiskButtons from '../RiskButtons/RiskButtons'
 import BalancePlayer from '../BalancePlayer/BalancePlayer'
-import { useGameStore } from '../gameStore'
+import { isRoundLocked, useGameStore } from '../gameStore'
 
 import './BetSetting.css'
 
 function BetSetting() {
-  const phase = useGameStore((state) => state.phase)
-  const balance = useGameStore((state) => state.balance)
-  const startRound = useGameStore((state) => state.startRound)
+  const { phase, balance, startRound } = useGameStore(
+    useShallow((state) => ({
+      phase: state.phase,
+      balance: state.balance,
+      startRound: state.startRound,
+    })),
+  )
   const [message, setMessage] = useState('')
 
   const handleRoundAction = () => {
@@ -23,7 +28,7 @@ function BetSetting() {
     }
   }
 
-  const isAnimating = phase === 'arrange' || phase === 'reveal'
+  const isAnimating = isRoundLocked(phase)
   const buttonLabel = phase === 'arrange'
     ? 'Resetting cards...'
     : phase === 'reveal'

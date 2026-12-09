@@ -1,5 +1,8 @@
-import { useGameStore } from '../gameStore'
+import type { ChangeEvent } from 'react'
+import { isRoundLocked, useGameStore } from '../gameStore'
+import { useShallow } from 'zustand/react/shallow'
 import './BetAmount.css'
+import formatMoney from '../../functions/formatMoney'
 
 const MIN_BET = 1
 const MAX_BET = 1000
@@ -11,16 +14,21 @@ function normalizeBet(amount: number): number {
 }
 
 function BetAmount() {
-  const amount = useGameStore((state) => state.betAmount)
-  const phase = useGameStore((state) => state.phase)
-  const setBetAmount = useGameStore((state) => state.setBetAmount)
-  const isLocked = phase === 'arrange' || phase === 'reveal'
+  const { amount, phase, setBetAmount } = useGameStore(
+    useShallow((state) => ({
+      amount: state.betAmount,
+      phase: state.phase,
+      setBetAmount: state.setBetAmount,
+    })),
+  )
+  const isLocked = isRoundLocked(phase)
 
   const updateBet = (nextAmount: number) => {
-    setBetAmount(normalizeBet(nextAmount).toFixed(2))
+    setBetAmount(formatMoney(normalizeBet(nextAmount)))
   }
 
-  const handleAmountChange = (value: string) => {
+  const handleAmountChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const value = event.currentTarget.value
     if (value === '' || /^\d*(?:\.\d{0,2})?$/.test(value)) {
       if (value === '' || value === '.') {
         setBetAmount(value)
@@ -28,9 +36,14 @@ function BetAmount() {
       }
 
       const parsedAmount = Number(value)
-      setBetAmount(parsedAmount > MAX_BET ? MAX_BET.toFixed(2) : value)
+      setBetAmount(parsedAmount > MAX_BET ? formatMoney(MAX_BET) : value)
     }
   }
+
+  const handleBetAmountBlur = () => updateBet(Number(amount))
+  const handleHalfBetClick = () => updateBet((Number(amount) || MIN_BET) / 2)
+  const handleDoubleBetClick = () => updateBet((Number(amount) || MIN_BET) * 2)
+  const handleMaxBetClick = () => updateBet(MAX_BET)
 
   return (
     <section className="bet-section">
@@ -48,25 +61,25 @@ function BetAmount() {
           max={MAX_BET}
           step="0.01"
           disabled={isLocked}
-          onChange={(event) => handleAmountChange(event.currentTarget.value)}
-          onBlur={() => updateBet(Number(amount))}
+          onChange={handleAmountChange}
+          onBlur={handleBetAmountBlur}
         />
         <div className="quick-bets" aria-label="Quick bet amounts">
           <button
             type="button"
             disabled={isLocked}
-            onClick={() => updateBet((Number(amount) || MIN_BET) / 2)}
+            onClick={handleHalfBetClick}
           >
             1/2
           </button>
           <button
             type="button"
             disabled={isLocked}
-            onClick={() => updateBet((Number(amount) || MIN_BET) * 2)}
+            onClick={handleDoubleBetClick}
           >
             x2
           </button>
-          <button type="button" disabled={isLocked} onClick={() => updateBet(MAX_BET)}>
+          <button type="button" disabled={isLocked} onClick={handleMaxBetClick}>
             Max
           </button>
         </div>
