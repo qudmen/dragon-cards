@@ -1,0 +1,89 @@
+.boot-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(8 98 201 / 18%), transparent 42%),
+    #090b12;
+  animation: boot-loader-fade 260ms ease 640ms forwards;
+}
+
+.boot-loader-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.boot-loader-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(132 190 255 / 55%);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #1681ef, #064597);
+  box-shadow: 0 0 30px rgb(8 98 201 / 35%);
+  color: #fff;
+  font-size: 27px;
+  font-weight: 700;
+  transform: rotate(-8deg);
+}
+
+.boot-loader-name {
+  color: #f0f7ff;
+  font-size: clamp(30px, 6vw, 42px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.boot-loader-progress {
+  width: min(250px, 62vw);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #222a36;
+}
+
+.boot-loader-progress span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0862c9, #9ac9ff);
+  animation: boot-loader-progress 900ms ease-in-out infinite;
+}
+
+.boot-loader-caption {
+  color: #9fb7d2;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+@keyframes boot-loader-progress {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes boot-loader-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-loader,
+  .boot-loader-progress span {
+    animation-duration: 1ms;
+  }
+}

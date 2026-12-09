@@ -1,0 +1,494 @@
+.game-shell {
+  display: grid;
+  width: min(976px, calc(100vw - 32px));
+  height: min(650px, calc(100svh - 32px));
+  grid-template-columns: 1fr 2fr;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 5%);
+  border-radius: 14px;
+  background: #141a26;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 42%);
+}
+
+.bet-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 20px 14px 14px;
+  border-right: 1px solid rgb(233 244 255 / 5%);
+  background: #141a26;
+}
+
+.bet-section {
+  padding: 0;
+}
+
+.bet-title-row,
+.section-heading,
+.amount-field,
+.quick-bets,
+.balance-label {
+  display: flex;
+  align-items: center;
+}
+
+.bet-title-row {
+  justify-content: space-between;
+}
+
+.bet-title-row h2,
+.section-heading h2 {
+  margin: 0;
+  color: #f0f2f6;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bet-currency {
+  color: #f0f2f6;
+  font-size: 14px;
+}
+
+.bet-limit {
+  display: block;
+  margin: 8px 0 9px;
+  color: rgb(255 255 255 / 40%);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.amount-field {
+  height: 45px;
+  gap: 7px;
+  padding: 4px 5px 4px 10px;
+  border-radius: 8px;
+  background: #0e141e;
+}
+
+.amount-field input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.amount-field input::-webkit-inner-spin-button,
+.amount-field input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.amount-field:focus-within {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 30%);
+}
+
+.quick-bets {
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.quick-bets button {
+  min-width: 37px;
+  height: 31px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  color: rgb(255 255 255 / 34%);
+  background: #1b2030;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.quick-bets button:hover {
+  color: #fff;
+  background: #242a3a;
+}
+
+.risk-section {
+  padding-top: 21px;
+}
+
+.section-heading {
+  margin-bottom: 9px;
+}
+
+.section-heading h2 {
+  font-size: 13px;
+}
+
+.risk-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.risk-option {
+  display: flex;
+  min-width: 0;
+  min-height: 31px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  color: rgb(255 255 255 / 24%);
+  background: #1b2030;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.risk-option.is-selected {
+  color: #ffd026;
+  background: #222734;
+  box-shadow: inset 0 0 8px rgb(255 208 38 / 5%);
+}
+
+.place-bet-button {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #0862c9;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.place-bet-button:hover {
+  background: #0b70df;
+}
+
+.place-bet-button:active {
+  transform: scale(0.99);
+}
+
+.place-bet-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.round-message {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.round-message.is-error {
+  color: #ff8a8a;
+}
+
+.balance-card {
+  min-height: 38px;
+  margin-top: auto;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: #1b2030;
+}
+
+.balance-label {
+  min-height: 24px;
+  justify-content: center;
+  gap: 10px;
+  color: rgb(255 255 255 / 47%);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.balance-amount {
+  color: #f3f4f6;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.board-panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background-color: #111722;
+  background-image:
+    linear-gradient(rgb(10 13 21 / 8%), rgb(10 13 21 / 12%)),
+    url('https://dragon-cards.vercel.app/images/dragon-bg.png');
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.sound-indicator {
+  z-index: 3;
+}
+
+.board-content {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 82px 22px 35px;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dragon-card,
+.outcome-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.dragon-card {
+  aspect-ratio: 0.49;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+}
+
+.upper-card-row .dragon-card.is-active .dragon-card-number,
+.upper-card-row .dragon-card.is-active .dragon-card-name,
+.bottom-card-slot.is-active .dragon-card-number {
+  color: #55d98a;
+}
+
+.upper-card-row .dragon-card.is-lost-match .dragon-card-number,
+.upper-card-row .dragon-card.is-lost-match .dragon-card-name,
+.upper-card-row .dragon-card.is-cancelled .dragon-card-number,
+.upper-card-row .dragon-card.is-cancelled .dragon-card-name,
+.bottom-card-slot.is-lost-match .dragon-card-number,
+.bottom-card-slot.is-cancelled .dragon-card-number {
+  color: #ff6868;
+}
+
+.bottom-card-slot .dragon-card {
+  aspect-ratio: auto;
+}
+
+.dragon-card-number {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  left: 5px;
+  color: rgb(255 255 255 / 55%);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  text-shadow: 0 1px 3px #000;
+}
+
+.dragon-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dragon-card-name {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 13px 3px 5px;
+  color: #f0ede8;
+  background: linear-gradient(transparent, rgb(5 8 13 / 65%));
+  font-family: var(--font-mono);
+  font-size: 6px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 3px #000;
+}
+
+.bottom-card-row .dragon-card-name {
+  display: none;
+}
+
+.bottom-card-row {
+  margin-top: 36px;
+}
+
+.outcome-card-row {
+  margin-top: 13px;
+  gap: 12px;
+}
+
+.outcome-card {
+  min-height: 60px;
+  border-radius: 0;
+  color: #fff;
+  background: transparent;
+  box-shadow: none;
+}
+
+.outcome-card.is-active .outcome-card-value {
+  color: #55d98a;
+}
+
+.outcome-card.is-lost-match .outcome-card-value,
+.outcome-card.is-cancelled .outcome-card-value {
+  color: #ff6868;
+}
+
+.outcome-card::before {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: min(72%, 70px);
+  border-radius: 8px;
+  background: rgb(9 5 5 / 56%);
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 12%),
+    inset 0 1px 12px rgb(255 255 255 / 3%);
+  content: '';
+  transform: translateX(-50%);
+}
+
+.outcome-card-index,
+.outcome-card-caption {
+  display: none;
+}
+
+.outcome-card-value {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-family: MedievalSharp, cursive;
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 700;
+  text-shadow: 0 2px 3px rgb(0 0 0 / 70%);
+}
+
+.outcome-lost .outcome-card-value {
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .game-shell {
+    width: calc(100vw - 24px);
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .bet-panel {
+    min-height: 0;
+    padding: 16px;
+    border: 1px solid rgb(255 255 255 / 5%);
+    border-radius: 12px;
+  }
+
+  .risk-options {
+    gap: 7px;
+  }
+
+  .risk-option {
+    min-height: 36px;
+  }
+
+  .place-bet-button {
+    min-height: 42px;
+    margin-top: 16px;
+  }
+
+  .balance-card {
+    margin-top: 14px;
+  }
+
+  .board-panel {
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgb(233 244 255 / 8%);
+    border-radius: 12px;
+  }
+
+  .board-content {
+    padding: 17% 3.5% 4%;
+  }
+
+  .card-row {
+    gap: 5px;
+  }
+
+  .bottom-card-row {
+    margin-top: 7%;
+  }
+
+  .outcome-card-row {
+    gap: 5px;
+    margin-top: 4%;
+  }
+
+  .outcome-card {
+    min-height: 32px;
+    border-radius: 5px;
+  }
+
+  .outcome-card::before {
+    width: 78%;
+    border-radius: 5px;
+  }
+
+  .outcome-card-value {
+    font-size: clamp(9px, 3vw, 13px);
+  }
+
+  .dragon-card {
+    border-radius: clamp(8px, 3.5vw, 14px);
+  }
+
+  .board-panel .bottom-card-row .dragon-card {
+    border-radius: clamp(8px, 3.5vw, 14px);
+  }
+
+  .dragon-card-name {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .bet-panel {
+    padding: 13px 11px;
+  }
+
+  .board-content {
+    padding-right: 3%;
+    padding-left: 3%;
+  }
+
+  .card-row {
+    gap: 3px;
+  }
+
+  .quick-bets button {
+    min-width: 33px;
+    padding: 0 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -1,0 +1,79 @@
+.bottom-card-slot {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 0.49;
+}
+
+.bottom-card-row .dragon-card {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  padding: 0;
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 500ms;
+}
+
+.bottom-card-row .dragon-card:hover:not(.is-selected) {
+  box-shadow:
+    0 0 4px 5.5px #264079,
+    0 0 5px 5px #6066d0,
+    0 0 8px 4.5px #15688e;
+}
+
+.bottom-card-row .dragon-card.is-selected {
+  box-shadow:
+    0 0 4px 5.5px #e56018,
+    0 0 5px 5px #d0c960,
+    0 0 8px 4.5px #ac4a08;
+}
+
+.bottom-card-slot.is-dragging .dragon-card {
+  opacity: 0.55;
+  transform: scale(0.96);
+}
+
+.bottom-card-slot.is-drop-target .dragon-card {
+  outline: 2px solid #e8ad62;
+  outline-offset: 3px;
+  transform: scale(1.03);
+}
+
+.card-move-controls {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .card-move-controls {
+    position: absolute;
+    z-index: 3;
+    right: 3px;
+    bottom: 4px;
+    left: 3px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .card-move-controls button {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(9 12 19 / 78%);
+    font-size: 13px;
+    line-height: 1;
+    pointer-events: auto;
+  }
+
+  .card-move-controls button:disabled {
+    opacity: 0.35;
+  }
+}

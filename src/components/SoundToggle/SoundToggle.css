@@ -1,0 +1,38 @@
+.sound-indicator {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 7px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(21 26 39 / 88%);
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.sound-indicator:hover {
+  background: rgb(31 39 58 / 95%);
+  transform: scale(1.04);
+}
+
+.sound-indicator img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .sound-indicator {
+    top: 10px;
+    left: 10px;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+}
